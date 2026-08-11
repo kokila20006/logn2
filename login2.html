@@ -1,0 +1,105 @@
+
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+       
+        body {
+            background-color: blanchedalmond;
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+                   }
+
+        .calculator {
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 10px;
+            background-color: rgb(136, 247, 247);
+           
+        }
+        .calculator:hover{
+             box-shadow: 20px 20px 5px rgb(64, 110, 105);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+           background-color: blanchedalmond;
+        }
+
+        button {
+            background-color: red;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            transition: 0.5s;
+                   }
+       button:hover{
+            background-color: green;
+           transform: scale(1.5);
+        }
+                   
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Simple Calculator</h2>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <br>
+
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">-</button>
+        <button onclick="calculate('*')">×</button>
+        <button onclick="calculate('/')">÷</button>
+
+        <p id="result">Result: </p>
+
+    </div>
+
+    <script>
+
+        function calculate(operator) {
+
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let result;
+
+            if (operator == "+") {
+                result = num1 + num2;
+            }
+            else if (operator == "-") {
+                result = num1 - num2;
+            }
+            else if (operator == "*") {
+                result = num1 * num2;
+            }
+            else if (operator == "/") {
+                result = num1 / num2;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + result;
+        }
+
+    </script>
+
+</body>
+</html>
+ 
+
